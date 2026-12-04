@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kean's Wish Collection</title><link rel="stylesheet" href="style.css">
+<style>body{padding:20px;max-width:640px;margin:auto}.card{margin:12px 0;text-align:left}input{margin:6px 0}.card.un{border-left:6px solid var(--r)}</style></head><body>
+<h1>Kean's Wish Collection</h1>
+<div id="lg"><input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password"><p class="err" id="er"></p><button class="btn" id="li">LOGIN</button></div>
+<div id="ap" style="display:none"><p id="ct" class="hand"></p><button class="btn alt" id="dl">DOWNLOAD CSV</button> <button class="btn alt" id="lo">LOGOUT</button><div id="ls"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script>
+const sb=supabase.createClient('https://gtggvgglwzijregqejer.supabase.co','YOUR_ANON_KEY'),$=s=>document.querySelector(s);let rows=[];
+const esc=s=>(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function load(){const {data,error}=await sb.from('wishes').select('*').order('created_at',{ascending:false});if(error){$('#er').textContent='Access denied / error';return}
+$('#lg').style.display='none';$('#ap').style.display='block';rows=data;$('#ct').textContent=data.length+' wish(es) received';
+$('#ls').innerHTML=data.map(r=>`<div class="card ${r.is_read?'':'un'}"><b>${esc(r.sender)}</b> · ${new Date(r.created_at).toLocaleString()}<br><small>${r.submission_id}</small>
+<p><b>Achieve:</b> ${esc(r.achieve)}</p><p><b>Try:</b> ${esc(r.try_new)}</p><p><b>Leave behind:</b> ${esc(r.leave_behind)}</p><p><b>Note:</b> ${esc(r.note)}</p>
+<button class="btn alt" onclick="rd('${r.id}',${!r.is_read})">${r.is_read?'Mark unread':'Mark read'}</button> <button class="btn" onclick="del('${r.id}')">Delete</button></div>`).join('')}
+async function rd(id,v){await sb.from('wishes').update({is_read:v}).eq('id',id);load()}
+async function del(id){if(confirm('Delete this wish?')){await sb.from('wishes').delete().eq('id',id);load()}}
+$('#li').onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});if(error)$('#er').textContent='Login failed';else load()};
+$('#lo').onclick=async()=>{await sb.auth.signOut();location.reload()};
+$('#dl').onclick=()=>{const h=['submission_id','sender','achieve','try_new','leave_behind','note','created_at','is_read'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const t=[h.join(',')].concat(rows.map(r=>h.map(k=>q(r[k])).join(','))).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='wishes.csv';a.click()};
+sb.auth.getSession().then(({data})=>data.session&&load());
+</script></body></html>

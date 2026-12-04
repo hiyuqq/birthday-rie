@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Little Birthday Adventure</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Fraunces:wght@900&family=Caveat:wght@500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<div id="top"><div id="bar"><i></i></div><span id="pn">1 / 10</span><button id="snd" title="Sound on/off">🔊</button></div>
+<main>
+<section class="st on" data-n="1"><span class="star" style="top:90px;left:20px">★</span><span class="star" style="top:150px;right:24px">✦</span>
+<p class="hand">Hey, birthday person!</p><h2>Before you enter, there's a little secret.</h2>
+<input id="code" type="tel" inputmode="numeric" maxlength="4" placeholder="Enter the secret code..."><p class="err" id="cerr"></p><button class="btn" id="cbtn">ENTER</button></section>
+<section class="st" data-n="2"><div class="balloon" style="top:90px;left:14px"></div><div class="balloon" style="top:130px;right:14px;background:var(--y)"></div><span class="star" style="top:200px;left:50%">★</span>
+<h1 style="font-size:2.6rem">HAPPY BIRTHDAY, RIE!</h1><p class="hand">Today is all about you.</p><p>Are you ready for your little surprise?</p><button class="btn nx">LET'S START!</button></section>
+<section class="st" data-n="3"><p class="hand">Something is waiting for you...</p><div class="gift" id="g1"><div class="bow"></div><div class="lid"></div><div class="gcard">♥︎</div><div class="gb"></div></div><p>Tap the gift to open it!</p>
+<div class="reveal card" id="r1"><h2>HAPPY BIRTHDAY!</h2><p class="hand">Another year, another little adventure.</p></div><div class="nav"><button class="btn alt bk">BACK</button><button class="btn nx" disabled>NEXT</button></div></section>
+<section class="st" data-n="4"><p class="hand">A little something from me.</p>
+<!-- PHOTO UTAMA: ganti file assets/kean-photo.jpg -->
+<div class="pol" style="transform:rotate(-3deg)" onclick="lb(this)"><img src="assets/kean-photo.jpg" alt="Photo from Kean" loading="lazy"><small>— Keano</small></div>
+<h2 style="font-size:1.4rem">Your favorite surprise? Maybe it's me.</h2><p class="hand">— Kean</p><div class="nav"><button class="btn alt bk">BACK</button><button class="btn nx">NEXT</button></div></section>
+<section class="st" data-n="5"><h2>A little note for you.</h2><div class="letter" id="lt"></div><button class="btn alt" id="skip">SHOW ALL</button><div class="nav"><button class="btn alt bk">BACK</button><button class="btn nx" disabled>NEXT</button></div></section>
+<section class="st" data-n="6"><h2>Let's see what you get!</h2><div class="wrap"><div class="ptr"></div><div id="wheel"></div></div><button class="btn" id="spin">SPIN</button>
+<div class="card reveal" id="sres"><p class="hand" id="stxt"></p></div><div class="nav"><button class="btn alt bk">BACK</button><button class="btn nx" disabled>NEXT</button></div></section>
+<section class="st" data-n="7"><h2>Little pieces of happiness.</h2><p class="hand">Tap a photo to enlarge it.</p><div class="grid" id="gal"></div><div class="nav"><button class="btn alt bk">BACK</button><button class="btn nx">NEXT</button></div></section>
+<section class="st" data-n="8"><h2>Make a wish, Rie!</h2><div class="cake" id="cake"><i class="t2"></i><i class="t1"></i></div><p class="hand">Tap each candle to blow it out.</p><h2 class="reveal" id="wm">Wish made!</h2><div class="nav"><button class="btn alt bk">BACK</button><button class="btn nx" disabled>MAKE A WISH</button></div></section>
+<section class="st" data-n="9"><h2 style="font-size:1.5rem">A little note to your future self.</h2><p>Take a moment. What do you wish for your next chapter?</p>
+<div class="pc" id="pc"><p class="hand">From: Rie</p><label>1. What do you want to achieve?</label><textarea id="w1" rows="2"></textarea><label>2. Something new you want to try?</label><textarea id="w2" rows="2"></textarea><label>3. What do you want to leave behind?</label><textarea id="w3" rows="2"></textarea><label>4. A little wish for your future self.</label><textarea id="w4" rows="3"></textarea></div>
+<p class="err" id="werr"></p><button class="btn" id="save">SAVE MY WISH ✉️</button>
+<div class="card reveal" id="kept"><h2>Your wishes are safely kept.</h2><p>May your future be as wonderful as you imagine.</p><p class="hand" id="kmeta"></p></div>
+<div class="nav"><button class="btn alt bk">BACK</button><button class="btn nx" disabled>NEXT</button></div></section>
+<section class="st" data-n="10"><h2>Wait... there's one last thing.</h2><div class="gift" id="g2"><div class="bow"></div><div class="lid"></div><div class="gcard">★</div><div class="gb" style="background:var(--b)"></div></div><p>Tap the gift to open it!</p>
+<div class="reveal card" id="r2"><p class="hand">One more thing before you go...</p><p>I hope this new chapter brings you more happiness, unexpected good things, and countless little moments worth remembering.</p><p><br>You deserve good things, Rie. Enjoy your day and make this year a good one.</p><p class="hand"><br>Made with love,</p><h2>Kean.</h2></div><button class="btn" id="rep" style="display:none">REPLAY THE ADVENTURE</button></section>
+</main><div id="lb" onclick="this.style.display='none'"><img alt=""></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="script.js"></script></body></html>
